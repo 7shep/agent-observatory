@@ -416,160 +416,216 @@ timeout
 
 ## 8. Development Phases
 
-## Phase 0: Repo Setup
+Current implementation status as of July 8, 2026:
+
+- Phase 0 through Phase 5 have an initial MVP implementation in this repo.
+- The core local loop works: example agent -> SDK -> collector -> SQLite -> dashboard.
+- `corepack pnpm test`, `corepack pnpm typecheck`, and `corepack pnpm build` pass.
+- Phase 6 open-source polish has started, but most launch-readiness work remains.
+
+## Phase 0: Repo Setup - Initial MVP done
 
 Goal: create the project foundation.
 
 Tasks:
 
-- Set up TypeScript monorepo
-- Add `apps/dashboard`
-- Add `apps/collector`
-- Add `packages/sdk`
-- Add `packages/shared`
-- Add linting/formatting
-- Add basic README
-- Add example agent directory
+- [x] Set up TypeScript monorepo with pnpm workspaces
+- [x] Add `apps/dashboard`
+- [x] Add `apps/collector`
+- [x] Add `packages/sdk`
+- [x] Add `packages/shared`
+- [ ] Add linting/formatting
+- [x] Add basic README
+- [x] Add example agent directory
 
 Done when:
 
-- All packages build
-- Dashboard starts
-- Collector starts
-- SDK package compiles
+- [x] All packages build
+- [x] Dashboard starts
+- [x] Collector starts
+- [x] SDK package compiles
+
+Remaining:
+
+- Add ESLint/Prettier or equivalent formatting rules.
+- Decide whether to keep `corepack pnpm` in scripts for Windows/Corepack compatibility or assume a global `pnpm` install.
 
 ---
 
-## Phase 1: Shared Schema
+## Phase 1: Shared Schema - Initial MVP done
 
 Goal: define the telemetry data model once and reuse it everywhere.
 
 Tasks:
 
-- Define Zod schemas for traces, spans, and events
-- Export TypeScript types from `packages/shared`
-- Define allowed statuses, span types, and event types
-- Add validation tests
+- [x] Define Zod schemas for traces, spans, and events
+- [x] Export TypeScript types from `packages/shared`
+- [x] Define allowed statuses, span types, and event types
+- [x] Add validation tests
 
 Done when:
 
-- SDK, collector, and dashboard can import shared types
-- Invalid telemetry payloads are rejected by schema validation
+- [x] SDK, collector, and dashboard can import shared types
+- [x] Invalid telemetry payloads are rejected by schema validation
+
+Remaining:
+
+- Add schema versioning before any breaking telemetry changes.
+- Add richer field-level validation as real integrations appear.
 
 ---
 
-## Phase 2: Collector API
+## Phase 2: Collector API - Initial MVP done
 
 Goal: store and retrieve telemetry data locally.
 
 Tasks:
 
-- Create Fastify/Express server
-- Add SQLite database
-- Add tables for traces, spans, and events
-- Add ingest endpoints
-- Add query endpoints
-- Add metrics summary endpoint
-- Add seed/dev data script
+- [x] Create Fastify server
+- [x] Add SQLite database using Node's built-in `node:sqlite`
+- [x] Add tables for traces, spans, and events
+- [x] Add ingest endpoints
+- [x] Add query endpoints
+- [x] Add metrics summary endpoint
+- [x] Add seed/dev data script
+- [x] Add collector API tests
 
 Done when:
 
-- Telemetry can be posted to the collector
-- Recent traces can be queried
-- A single trace can be loaded with its spans/events
-- Metrics summary works
+- [x] Telemetry can be posted to the collector
+- [x] Recent traces can be queried
+- [x] A single trace can be loaded with its spans/events
+- [x] Metrics summary works
+
+Remaining:
+
+- Replace or reassess `node:sqlite` when Node's SQLite API stabilizes.
+- Add pagination/filtering for trace queries.
+- Add export/import endpoints for local trace portability.
+- Add stronger migration management if the schema starts changing often.
 
 ---
 
-## Phase 3: SDK
+## Phase 3: SDK - Initial MVP done
 
 Goal: make instrumentation easy.
 
 Tasks:
 
-- Implement `Observatory` client
-- Implement `startTrace`
-- Implement `startSpan`
-- Implement `logEvent`
-- Implement `end` methods
-- Add automatic duration calculation
-- Add error capture helper
-- Add example usage
+- [x] Implement `Observatory` client
+- [x] Implement `startTrace`
+- [x] Implement `startSpan`
+- [x] Implement `logEvent`
+- [x] Implement `end` methods
+- [x] Add automatic duration calculation
+- [x] Add error capture helper
+- [x] Add example usage
+- [x] Add SDK tests
 
 Done when:
 
-- Example agent can emit trace/span/event data
-- Data appears in the collector database
-- SDK API feels simple enough for a developer to use quickly
+- [x] Example agent can emit trace/span/event data
+- [x] Data appears in the collector database
+- [x] SDK API feels simple enough for a developer to use quickly
+
+Remaining:
+
+- Add `withSpan`/automatic async timing helpers.
+- Add OpenAI and Anthropic wrapper helpers.
+- Add redaction helpers for sensitive payload fields.
+- Add retry/backoff or buffering for collector downtime.
 
 ---
 
-## Phase 4: Dashboard MVP
+## Phase 4: Dashboard MVP - Initial MVP done
 
 Goal: make telemetry visible and useful.
 
 Tasks:
 
-- Build runs page
-- Build trace detail page
-- Build timeline component
-- Build span/event inspector
-- Build LLM calls section
-- Build tool calls section
-- Build error section
-- Build metrics cards
-- Add loading/error states
+- [x] Build runs page
+- [x] Build trace detail page
+- [x] Build timeline component
+- [x] Build span/event inspector
+- [x] Build LLM calls section
+- [x] Build tool calls section
+- [x] Build error section
+- [x] Build metrics cards
+- [x] Add loading/error states
 
 Done when:
 
-- Developer can open dashboard and inspect a real agent run
-- Clicking a run opens trace details
-- Clicking a span/event shows metadata
-- Token, cost, latency, and errors are visible
+- [x] Developer can open dashboard and inspect a real agent run
+- [x] Clicking a run opens trace details
+- [x] Clicking a span/event shows metadata
+- [x] Token, cost, latency, and errors are visible
+
+Remaining:
+
+- Add automated dashboard tests.
+- Add live refresh or polling.
+- Improve timeline density, grouping, and nested span display.
+- Add better empty states and error recovery for collector downtime.
+- Consider TanStack Query once client-side data flows grow.
 
 ---
 
-## Phase 5: Demo Agent
+## Phase 5: Demo Agent - Initial MVP done
 
 Goal: prove the product with a realistic example.
 
 Tasks:
 
-- Build `examples/basic-agent`
-- Simulate or call a real LLM
-- Include at least one tool call
-- Include one successful run
-- Include one failing run
-- Include token/cost metadata
-- Document how to run the demo
+- [x] Build `examples/basic-agent`
+- [x] Simulate an LLM call without requiring provider API keys
+- [x] Include at least one tool call
+- [x] Include one successful run
+- [x] Include one failing run
+- [x] Include token/cost metadata
+- [x] Document how to run the demo
 
 Done when:
 
-- A new developer can clone the repo, run the collector, run the dashboard, execute the demo agent, and inspect the trace
+- [x] A new developer can clone the repo, run the collector, run the dashboard, execute the demo agent, and inspect the trace
+
+Remaining:
+
+- Add a second example showing manual instrumentation around a more realistic agent loop.
+- Add optional examples for OpenAI, Anthropic, LangGraph, or local-model workflows once wrapper helpers exist.
 
 ---
 
-## Phase 6: Polish for Open Source Launch
+## Phase 6: Polish for Open Source Launch - Started
 
 Goal: make the repo credible and easy to adopt.
 
 Tasks:
 
-- Improve README
-- Add screenshots/GIFs
-- Add quickstart guide
-- Add architecture doc
-- Add contributing guide
-- Add issue templates
-- Add license
-- Add example screenshots to docs
-- Add roadmap badges/status
+- [x] Improve README with initial quickstart and MVP capabilities
+- [ ] Add screenshots/GIFs
+- [x] Add quickstart guide
+- [ ] Add architecture doc
+- [ ] Add contributing guide
+- [ ] Add issue templates
+- [ ] Add license
+- [ ] Add example screenshots to docs
+- [ ] Add roadmap badges
+- [x] Add roadmap phase status
 
 Done when:
 
-- The repo looks like a serious open-source project
-- A developer can understand the value in under 60 seconds
-- The quickstart works without confusion
+- [ ] The repo looks like a serious open-source project
+- [ ] A developer can understand the value in under 60 seconds
+- [x] The quickstart works without confusion
+
+Remaining:
+
+- Add `LICENSE`.
+- Add `CONTRIBUTING.md`.
+- Add architecture documentation for SDK, collector, storage, and dashboard data flow.
+- Add screenshots or a short GIF after visual QA.
+- Add GitHub issue templates and project labels.
+- Add CI for test, typecheck, and build.
 
 ---
 
