@@ -1,0 +1,22 @@
+{
+  "name": "observatory",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first observability and debugging for AI agents.",
+  "scripts": {
+    "dev": "concurrently \"corepack pnpm dev:collector\" \"corepack pnpm dev:dashboard\"",
+    "dev:collector": "corepack pnpm --filter @observatory/collector dev",
+    "dev:dashboard": "corepack pnpm --filter @observatory/dashboard dev",
+    "dev:example": "corepack pnpm --filter @observatory/basic-agent dev",
+    "seed": "corepack pnpm --filter @observatory/collector seed",
+    "build": "corepack pnpm -r build",
+    "typecheck": "corepack pnpm -r typecheck",
+    "test": "corepack pnpm -r test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "packageManager": "pnpm@10.14.0"
+}

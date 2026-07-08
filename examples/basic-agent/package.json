@@ -1,0 +1,19 @@
+{
+  "name": "@observatory/basic-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "corepack pnpm --filter @observatory/shared build && corepack pnpm --filter @observatory/sdk build && tsx src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "echo \"No example tests yet\""
+  },
+  "dependencies": {
+    "@observatory/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "tsx": "^4.20.5"
+  }
+}
